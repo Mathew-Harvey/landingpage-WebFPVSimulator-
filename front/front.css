@@ -370,6 +370,9 @@ body{margin:0}
 .wf .why-g .lead{grid-column:1/-1;border-top:4px solid var(--white);padding:26px 0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 48px;align-items:center}
 .wf .why-g .lead b{font-size:clamp(34px,4.4cqw,62px);line-height:.98;text-wrap:balance}
 .wf .why-g .lead span{font-size:20px;line-height:1.45;color:var(--soft)}
+.wf .why-g .lng{grid-column:1/-1}
+.wf .why-g .lng-n{font-size:22px;font-weight:600;line-height:1.5;color:var(--white)}
+.wf .why-g .lng-n span{color:inherit;font-size:inherit;white-space:nowrap}
 
 /* patch notes */
 .wf .pn-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 48px;align-items:end;margin-bottom:30px}
@@ -652,6 +655,7 @@ body{margin:0}
   .wf .why-g span{font-size:16.5px}
   .wf .why-g .lead{padding:18px 0 20px}
   .wf .why-g .lead span{font-size:17px}
+  .wf .why-g .lng-n{font-size:18px}
   .wf .rq-tg{display:inline-flex;width:100%;margin-top:20px}
   .wf .rq .rq-body{display:none}
   .wf .rq.open .rq-body{display:block}
