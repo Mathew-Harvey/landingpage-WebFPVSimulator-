@@ -373,6 +373,15 @@ body{margin:0}
 .wf .why-g .lng{grid-column:1/-1}
 .wf .why-g .lng-n{font-size:22px;font-weight:600;line-height:1.5;color:var(--white)}
 .wf .why-g .lng-n span{color:inherit;font-size:inherit;white-space:nowrap}
+/* The two Steam teasers (the owner, 2026-11-30: promote the languages and
+   the quad selection "with screen shot teasers"): the game's own picture
+   beside its row, in the frame every picture on ink wears. Lazy, so a
+   visitor who never scrolls this far never fetches them. */
+.wf .why-g .tz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-auto-rows:min-content;gap:8px 44px;align-content:center;padding:26px 0 30px}
+.wf .why-g .tz>*{grid-column:1}
+.wf .why-g .tz .tzp{grid-column:2;grid-row:1/span 4;margin:0;align-self:center;border:4px solid var(--white);background:#1a2330;box-shadow:8px 8px 0 var(--pink);transform:rotate(1.2deg)}
+.wf .why-g .tz+.tz .tzp{transform:rotate(-1.2deg)}
+.wf .why-g .tzp img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 
 /* patch notes */
 .wf .pn-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 48px;align-items:end;margin-bottom:30px}
@@ -535,6 +544,10 @@ body{margin:0}
    same order: a headline, a picture, a line, a paragraph. Nothing tilts but
    the fan of covers, nothing overlaps, and the insets stay home. */
 @container (max-width:700px){
+  .wf .why-g .tz{grid-template-columns:minmax(0,1fr);padding:18px 0 22px}
+  .wf .why-g .tz .tzp{grid-column:1;grid-row:auto;order:2;transform:none;margin:6px 0 8px}
+  .wf .why-g .tz b{order:1}
+  .wf .why-g .tz span:not(.lng-n span){order:3}
   .wf .ts{position:absolute;left:0;right:0;top:0;z-index:6;background:none;pointer-events:none}
   .wf .ts-in{display:flex;justify-content:flex-end;min-height:0;padding-top:8px}
   .wf a.ts-l,.wf .ts-mid{display:none}
