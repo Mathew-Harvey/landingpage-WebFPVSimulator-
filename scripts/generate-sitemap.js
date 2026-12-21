@@ -44,6 +44,7 @@ const baseUrls = [
   { loc: 'https://webfpv.org/wiki/', changefreq: 'monthly', priority: '0.8' },
   { loc: 'https://webfpv.org/notes/', changefreq: 'monthly', priority: '0.8' },
   { loc: 'https://webfpv.org/stickers/', changefreq: 'monthly', priority: '0.5' },
+  { loc: 'https://webfpv.org/soundtrack/', changefreq: 'monthly', priority: '0.5' },
   { loc: 'https://webfpv.org/board/', changefreq: 'daily', priority: '0.7' },
   { loc: 'https://webfpv.org/sim/src/trackbuilder/index.html', changefreq: 'monthly', priority: '0.6' },
 ];

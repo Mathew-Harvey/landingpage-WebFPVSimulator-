@@ -1,0 +1,326 @@
+<!doctype html>
+<!--
+  The WebFPV soundtrack: the twenty two recorded tracks the game plays, to
+  stream here and to download. One page, one stylesheet in the head, one
+  small script at the foot.
+
+  NOTHING HEAVY BEFORE A VISITOR ASKS. There is a single <audio> element
+  with preload="none", and a track's address is given to it only when its
+  play button is pressed, so opening this page costs the markup and three
+  small fonts and not one second of music. A download is a plain link to
+  the same file, which is why the files are mp3 and nothing else: every
+  browser plays them and every music player opens them.
+
+  The files are copied from the simulator's assets/music (the mp3 side of
+  its crate, in the order of src/render/tracks.js, the menu pair last).
+  The simulator is the copy of record: add a track there and copy it here.
+
+  This file is part of the WebFPVSimulator landing page.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or (at
+  your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY, without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+  General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebFPV Soundtrack: stream and download the music</title>
+<meta name="description" content="The WebFPV soundtrack, twenty two tracks from the browser FPV simulator. Stream them here or download each one as an mp3, free.">
+<link rel="canonical" href="https://webfpv.org/soundtrack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WebFPV">
+<meta property="og:url" content="https://webfpv.org/soundtrack/">
+<meta property="og:title" content="WebFPV Soundtrack">
+<meta property="og:description" content="Twenty two tracks from the browser FPV simulator. Stream them or download them, free.">
+<meta property="og:image" content="https://webfpv.org/og.jpg?v=47004f98">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The WEBFPV wordmark and the line Learn to fly FPV on real firmware, over a five inch racing quad hovering beside a start gate on a green field. Below: Free in your browser. USD 9.99 on Steam.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebFPV Soundtrack">
+<meta name="twitter:description" content="Twenty two tracks from the browser FPV simulator. Stream them or download them, free.">
+<meta name="twitter:image" content="https://webfpv.org/og.jpg?v=47004f98">
+<meta name="twitter:image:alt" content="The WEBFPV wordmark and the line Learn to fly FPV on real firmware, over a five inch racing quad hovering beside a start gate on a green field. Below: Free in your browser. USD 9.99 on Steam.">
+<meta name="theme-color" content="#111318">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../front/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(../front/fonts/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../front/fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(../front/fonts/barlow-latin-700-normal.woff2) format('woff2')}
+:root{--paper:#f1ead6;--ink:#111318;--yel:#ffc21a;--pink:#f09ab3;--white:#fffdf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--white);font:500 17px/1.5 'Barlow',system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:880px;margin:0 auto;padding:0 clamp(16px,4.6vw,40px)}
+.top{padding:18px 0;border-bottom:3px solid var(--paper)}
+.top .w{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.top a{font:700 15px 'Barlow',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.top a:hover,.top a:focus-visible{color:var(--yel)}
+.hero{padding:clamp(28px,6vw,64px) 0 28px}
+.hero .k{font:700 14px 'Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:0 0 6px}
+h1{font:400 clamp(44px,11vw,96px)/.96 'Anton',Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--pink) 62% 90%,transparent 90%);padding:0 .08em}
+.hero p{max-width:34em;margin:0 0 20px;color:var(--paper)}
+.btn{display:inline-block;font:700 17px 'Barlow',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px 22px;border:3px solid var(--paper);background:var(--white);color:var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--pink)}
+.btn:hover,.btn:focus-visible{background:var(--yel)}
+.bar{position:sticky;top:0;z-index:4;background:var(--ink);border-top:3px solid var(--paper);border-bottom:3px solid var(--paper);padding:10px 0}
+.bar .w{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .now{flex:1 1 180px;min-width:0;font:700 16px 'Barlow',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .now span{color:var(--pink)}
+.bar audio{flex:2 1 260px;min-width:0;height:40px;color-scheme:dark}
+ol{list-style:none;margin:0;padding:8px 0 40px}
+.tr{display:grid;grid-template-columns:48px 34px 1fr auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,253,245,.18)}
+.tr.on{background:rgba(255,194,26,.1);box-shadow:inset 4px 0 0 var(--yel)}
+.tr.on .nm{color:var(--yel)}
+.pl{width:44px;height:44px;border:3px solid var(--paper);background:var(--white);color:var(--ink);padding:8px;cursor:pointer;display:grid;place-items:center}
+.pl:hover,.pl:focus-visible{background:var(--yel)}
+.pl svg{width:100%;height:100%;fill:currentColor}
+.pl .ic-s{display:none}
+.tr.on.go .pl .ic-p{display:none}
+.tr.on.go .pl .ic-s{display:inline}
+.no{font:400 20px 'Anton',Impact,sans-serif;color:var(--pink)}
+.nm{font:700 19px/1.2 'Barlow',sans-serif;letter-spacing:.02em}
+.du{font-variant-numeric:tabular-nums;color:var(--paper)}
+.dl{font:700 14px 'Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--paper);padding:8px 12px;white-space:nowrap}
+.dl i{font-style:normal;color:var(--pink);margin-left:6px}
+.dl:hover,.dl:focus-visible{background:var(--yel);color:var(--ink)}
+.dl:hover i,.dl:focus-visible i{color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.note{border-top:3px solid var(--paper);padding:24px 0 48px;color:var(--paper);font-size:15px}
+.note a{color:var(--yel)}
+@media (max-width:640px){
+  .tr{grid-template-columns:44px 1fr auto;grid-template-areas:"p n d" "p l l"}
+  .tr .pl{grid-area:p}.tr .no{display:none}.tr .nm{grid-area:n}.tr .du{grid-area:d}.tr .dl{grid-area:l;justify-self:start}
+}
+@media (forced-colors:active){.tr.on{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a href="../" aria-label="WebFPV front page">WebFPV</a>
+  <a href="https://webfpv.org/sim/?map=field">Play now, free</a>
+</div></header>
+<main>
+<section class="hero"><div class="w">
+  <p class="k">Music from the game</p>
+  <h1>The WebFPV <em>soundtrack</em></h1>
+  <p>Twenty two tracks that play while you fly and in the menus. Press play to stream one here, or download any of them as an mp3. Nothing loads until you press play.</p>
+  <button class="btn" type="button" id="all">Play all</button>
+</div></section>
+<div class="bar"><div class="w">
+  <div class="now" id="now" aria-live="polite">Pick a track <span>to start</span></div>
+  <audio id="au" controls preload="none"></audio>
+</div></div>
+<div class="w">
+  <ol id="list">
+      <li class="tr" data-src="audio/tarmac-pulse.mp3">
+        <button class="pl" type="button" aria-label="Play Tarmac Pulse"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">01</span>
+        <span class="nm">Tarmac Pulse</span>
+        <span class="du">3:03</span>
+        <a class="dl" href="audio/tarmac-pulse.mp3" download="WebFPV 01 Tarmac Pulse.mp3" aria-label="Download Tarmac Pulse, 2.1 MB">Download <i>2.1 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/neon-horizon.mp3">
+        <button class="pl" type="button" aria-label="Play Neon Horizon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">02</span>
+        <span class="nm">Neon Horizon</span>
+        <span class="du">5:59</span>
+        <a class="dl" href="audio/neon-horizon.mp3" download="WebFPV 02 Neon Horizon.mp3" aria-label="Download Neon Horizon, 4.6 MB">Download <i>4.6 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/pace-shift-skyline.mp3">
+        <button class="pl" type="button" aria-label="Play Pace Shift Skyline"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">03</span>
+        <span class="nm">Pace Shift Skyline</span>
+        <span class="du">5:10</span>
+        <a class="dl" href="audio/pace-shift-skyline.mp3" download="WebFPV 03 Pace Shift Skyline.mp3" aria-label="Download Pace Shift Skyline, 4.0 MB">Download <i>4.0 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/fractal-current.mp3">
+        <button class="pl" type="button" aria-label="Play Fractal Current"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">04</span>
+        <span class="nm">Fractal Current</span>
+        <span class="du">4:43</span>
+        <a class="dl" href="audio/fractal-current.mp3" download="WebFPV 04 Fractal Current.mp3" aria-label="Download Fractal Current, 3.6 MB">Download <i>3.6 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/subway-rattle.mp3">
+        <button class="pl" type="button" aria-label="Play Subway Rattle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">05</span>
+        <span class="nm">Subway Rattle</span>
+        <span class="du">4:15</span>
+        <a class="dl" href="audio/subway-rattle.mp3" download="WebFPV 05 Subway Rattle.mp3" aria-label="Download Subway Rattle, 3.0 MB">Download <i>3.0 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/shroom-spiral.mp3">
+        <button class="pl" type="button" aria-label="Play Shroom Spiral"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">06</span>
+        <span class="nm">Shroom Spiral</span>
+        <span class="du">3:34</span>
+        <a class="dl" href="audio/shroom-spiral.mp3" download="WebFPV 06 Shroom Spiral.mp3" aria-label="Download Shroom Spiral, 2.7 MB">Download <i>2.7 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/barnstorm-break.mp3">
+        <button class="pl" type="button" aria-label="Play Barnstorm Break"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">07</span>
+        <span class="nm">Barnstorm Break</span>
+        <span class="du">3:50</span>
+        <a class="dl" href="audio/barnstorm-break.mp3" download="WebFPV 07 Barnstorm Break.mp3" aria-label="Download Barnstorm Break, 2.7 MB">Download <i>2.7 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/bluegrass-circuit.mp3">
+        <button class="pl" type="button" aria-label="Play Bluegrass Circuit"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">08</span>
+        <span class="nm">Bluegrass Circuit</span>
+        <span class="du">4:01</span>
+        <a class="dl" href="audio/bluegrass-circuit.mp3" download="WebFPV 08 Bluegrass Circuit.mp3" aria-label="Download Bluegrass Circuit, 2.7 MB">Download <i>2.7 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/celtic-riser.mp3">
+        <button class="pl" type="button" aria-label="Play Celtic Riser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">09</span>
+        <span class="nm">Celtic Riser</span>
+        <span class="du">4:51</span>
+        <a class="dl" href="audio/celtic-riser.mp3" download="WebFPV 09 Celtic Riser.mp3" aria-label="Download Celtic Riser, 3.7 MB">Download <i>3.7 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/driving-tension.mp3">
+        <button class="pl" type="button" aria-label="Play Driving Tension"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">10</span>
+        <span class="nm">Driving Tension</span>
+        <span class="du">3:34</span>
+        <a class="dl" href="audio/driving-tension.mp3" download="WebFPV 10 Driving Tension.mp3" aria-label="Download Driving Tension, 2.5 MB">Download <i>2.5 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/gritty-breakbeats.mp3">
+        <button class="pl" type="button" aria-label="Play Gritty Breakbeats"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">11</span>
+        <span class="nm">Gritty Breakbeats</span>
+        <span class="du">3:19</span>
+        <a class="dl" href="audio/gritty-breakbeats.mp3" download="WebFPV 11 Gritty Breakbeats.mp3" aria-label="Download Gritty Breakbeats, 2.3 MB">Download <i>2.3 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/hypnotic-acid-loop.mp3">
+        <button class="pl" type="button" aria-label="Play Hypnotic Acid Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">12</span>
+        <span class="nm">Hypnotic Acid Loop</span>
+        <span class="du">4:32</span>
+        <a class="dl" href="audio/hypnotic-acid-loop.mp3" download="WebFPV 12 Hypnotic Acid Loop.mp3" aria-label="Download Hypnotic Acid Loop, 3.3 MB">Download <i>3.3 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/prop-wash.mp3">
+        <button class="pl" type="button" aria-label="Play Prop Wash"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">13</span>
+        <span class="nm">Prop Wash</span>
+        <span class="du">4:25</span>
+        <a class="dl" href="audio/prop-wash.mp3" download="WebFPV 13 Prop Wash.mp3" aria-label="Download Prop Wash, 3.2 MB">Download <i>3.2 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/ground-effect.mp3">
+        <button class="pl" type="button" aria-label="Play Ground Effect"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">14</span>
+        <span class="nm">Ground Effect</span>
+        <span class="du">4:05</span>
+        <a class="dl" href="audio/ground-effect.mp3" download="WebFPV 14 Ground Effect.mp3" aria-label="Download Ground Effect, 3.1 MB">Download <i>3.1 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/hypnotic-arpeggio.mp3">
+        <button class="pl" type="button" aria-label="Play Hypnotic Arpeggio"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">15</span>
+        <span class="nm">Hypnotic Arpeggio</span>
+        <span class="du">3:55</span>
+        <a class="dl" href="audio/hypnotic-arpeggio.mp3" download="WebFPV 15 Hypnotic Arpeggio.mp3" aria-label="Download Hypnotic Arpeggio, 2.9 MB">Download <i>2.9 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/gritty-breaks.mp3">
+        <button class="pl" type="button" aria-label="Play Gritty Breaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">16</span>
+        <span class="nm">Gritty Breaks</span>
+        <span class="du">3:19</span>
+        <a class="dl" href="audio/gritty-breaks.mp3" download="WebFPV 16 Gritty Breaks.mp3" aria-label="Download Gritty Breaks, 2.6 MB">Download <i>2.6 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/polyrhythmic-build.mp3">
+        <button class="pl" type="button" aria-label="Play Polyrhythmic Build"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">17</span>
+        <span class="nm">Polyrhythmic Build</span>
+        <span class="du">3:43</span>
+        <a class="dl" href="audio/polyrhythmic-build.mp3" download="WebFPV 17 Polyrhythmic Build.mp3" aria-label="Download Polyrhythmic Build, 2.8 MB">Download <i>2.8 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/piano-hook.mp3">
+        <button class="pl" type="button" aria-label="Play Piano Hook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">18</span>
+        <span class="nm">Piano Hook</span>
+        <span class="du">3:43</span>
+        <a class="dl" href="audio/piano-hook.mp3" download="WebFPV 18 Piano Hook.mp3" aria-label="Download Piano Hook, 2.7 MB">Download <i>2.7 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/piano-hook-in-the-rain.mp3">
+        <button class="pl" type="button" aria-label="Play Piano Hook in the Rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">19</span>
+        <span class="nm">Piano Hook in the Rain</span>
+        <span class="du">4:04</span>
+        <a class="dl" href="audio/piano-hook-in-the-rain.mp3" download="WebFPV 19 Piano Hook in the Rain.mp3" aria-label="Download Piano Hook in the Rain, 2.9 MB">Download <i>2.9 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/shave-and-a-haircut-hoedown.mp3">
+        <button class="pl" type="button" aria-label="Play Shave and a Haircut Hoedown"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">20</span>
+        <span class="nm">Shave and a Haircut Hoedown</span>
+        <span class="du">3:07</span>
+        <a class="dl" href="audio/shave-and-a-haircut-hoedown.mp3" download="WebFPV 20 Shave and a Haircut Hoedown.mp3" aria-label="Download Shave and a Haircut Hoedown, 2.4 MB">Download <i>2.4 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/neon-gate.mp3">
+        <button class="pl" type="button" aria-label="Play Neon Gate"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">21</span>
+        <span class="nm">Neon Gate</span>
+        <span class="du">4:00</span>
+        <a class="dl" href="audio/neon-gate.mp3" download="WebFPV 21 Neon Gate.mp3" aria-label="Download Neon Gate, 2.6 MB">Download <i>2.6 MB</i></a>
+      </li>
+      <li class="tr" data-src="audio/neon-gate-take-2.mp3">
+        <button class="pl" type="button" aria-label="Play Neon Gate Take 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-p" d="M7 4l13 8-13 8z"/><path class="ic-s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="no">22</span>
+        <span class="nm">Neon Gate Take 2</span>
+        <span class="du">5:03</span>
+        <a class="dl" href="audio/neon-gate-take-2.mp3" download="WebFPV 22 Neon Gate Take 2.mp3" aria-label="Download Neon Gate Take 2, 3.7 MB">Download <i>3.7 MB</i></a>
+      </li>
+  </ol>
+  <div class="note">
+    <p>These are the tracks the simulator plays, in the order it rotates them, with the two menu tracks last. Free to listen to and to download. Want to hear them with a quad under you? <a href="https://webfpv.org/sim/?map=field">Fly free in your browser</a> or <a href="https://store.steampowered.com/app/4944190/webFPV/?utm_source=landing&amp;utm_campaign=soundtrack" rel="noopener">get WebFPV on Steam</a>.</p>
+  </div>
+</div>
+</main>
+<script>
+(function () {
+  var au = document.getElementById('au'), now = document.getElementById('now'), list = document.getElementById('list');
+  var rows = Array.prototype.slice.call(list.children), cur = -1;
+  function mark(i, going) {
+    rows.forEach(function (r, n) { r.classList.toggle('on', n === i); r.classList.toggle('go', n === i && going); });
+  }
+  function play(i) {
+    if (i < 0 || i >= rows.length) return;
+    var r = rows[i];
+    if (cur !== i) {
+      cur = i;
+      au.src = r.getAttribute('data-src');
+      now.textContent = '';
+      var s = document.createElement('span');
+      s.textContent = r.querySelector('.no').textContent + ' ';
+      now.appendChild(s);
+      now.appendChild(document.createTextNode(r.querySelector('.nm').textContent));
+    }
+    mark(i, true);
+    var p = au.play();
+    if (p && p.catch) p.catch(function () { mark(cur, false); });
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.pl');
+    if (!b) return;
+    var i = rows.indexOf(b.parentNode);
+    if (i === cur && !au.paused) au.pause(); else play(i);
+  });
+  document.getElementById('all').addEventListener('click', function () { play(cur < 0 ? 0 : cur); });
+  au.addEventListener('play', function () { mark(cur, true); });
+  au.addEventListener('pause', function () { mark(cur, false); });
+  au.addEventListener('ended', function () { if (cur + 1 < rows.length) play(cur + 1); else mark(cur, false); });
+})();
+</script>
+</body>
+</html>
