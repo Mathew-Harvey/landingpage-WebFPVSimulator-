@@ -388,8 +388,27 @@ body{margin:0}
 .wf .pn-h div{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-bottom:8px}
 .wf .pn-h p{font-size:22px;font-weight:600;line-height:1.4;text-wrap:pretty}
 .wf .snd{padding:72px 0 76px}
-.wf .snd-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 48px;align-items:end}
-.wf .snd-in>div{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-bottom:8px}
+.wf .snd-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px 48px;align-items:end}
+.wf .snd-h{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.wf .snd-h .deck{margin-top:0}
+/* The back of the record: six tracks set as type over hairlines, the number
+   in the headline's face and the accent's pink. No box, no picture. */
+.wf .snd-l{list-style:none;margin:0;padding:0;border-top:2px solid var(--white)}
+.wf .snd-l li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:11px 0 9px;border-bottom:1px solid rgba(255,255,255,.16)}
+.wf .snd-l i{font-style:normal;font-family:'Anton',Impact,sans-serif;font-size:22px;line-height:1;color:var(--pink);letter-spacing:.02em}
+.wf .snd-l b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:23px;line-height:1.15;text-transform:uppercase;letter-spacing:.03em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf .snd-l span{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:18px;color:var(--mut);font-variant-numeric:tabular-nums}
+.wf .snd-l li.more{display:block;border-bottom:0;padding-top:12px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);padding-left:56px}
+
+/* maps: a wall of the worlds in the firmware band's furniture. The lead is
+   the newest and most flown, twice the size, and the rest fill round it. */
+.wf .mp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px;margin-top:44px}
+.wf .mp-g figure{display:flex;flex-direction:column;margin:0;border:4px solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--ink);min-width:0}
+.wf .mp-g img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#c9cdbf}
+.wf .mp-g .mp-lead{grid-column:span 2;grid-row:span 2;box-shadow:10px 10px 0 var(--ink)}
+.wf .mp-g .mp-lead img{aspect-ratio:auto;flex:1 1 0;min-height:0;height:100%}
+.wf .mp-g figcaption{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18.5px;line-height:1.2;padding:8px 11px 6px;border-top:4px solid var(--ink);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf .mp-g .mp-lead figcaption{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;padding:10px 14px 7px}
 .wf .fan{display:flex;justify-content:center;align-items:center;padding:40px 0 34px}
 .wf .fan a{position:relative;flex:0 1 264px;min-width:0;margin:0 -15px;border:4px solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
 .wf .fan a:nth-child(1){transform:rotate(-7deg) translateY(30px)}
@@ -512,6 +531,11 @@ body{margin:0}
   .wf .ed-g{--sl:0px;gap:28px}
   .wf .pn-h,.wf .rq{grid-template-columns:minmax(0,1fr)}
   .wf .snd-in{grid-template-columns:minmax(0,1fr)}
+  .wf .snd-l{max-width:34em}
+  .wf .mp-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf .mp-g .mp-lead{grid-row:auto}
+  .wf .mp-g .mp-lead img{aspect-ratio:16/9;flex:none;height:auto}
+  .wf .mp-g figure:nth-child(n+8){display:none}
   .wf h2.t,.wf .bh{font-size:clamp(42px,8.4cqw,96px)}
   .wf .md h3{font-size:clamp(54px,8.6cqw,86px)}
   .wf .cmp.sm-only{display:block;margin-top:34px}
@@ -650,6 +674,16 @@ body{margin:0}
   .wf .pn-h .btn{width:100%}
   .wf .snd{padding:44px 0 48px}
   .wf .snd .btn{width:100%}
+  .wf .snd-h{gap:14px}
+  .wf .snd-l li{grid-template-columns:36px minmax(0,1fr) auto;padding:9px 0 7px}
+  .wf .snd-l i{font-size:19px}
+  .wf .snd-l b{font-size:20px}
+  .wf .snd-l li.more{padding-left:48px}
+  .wf .mp-g{gap:18px 14px;margin-top:22px}
+  .wf .mp-g figure,.wf .mp-g .mp-lead{border-width:3px;box-shadow:4px 4px 0 var(--ink)}
+  .wf .mp-g figcaption{font-size:16px;padding:6px 8px 4px;border-top-width:3px}
+  .wf .mp-g .mp-lead figcaption{font-size:21px;padding:8px 10px 5px}
+  .wf .mp-g figure:nth-child(n+6){display:none}
   .wf .fan{padding:26px 0 14px}
   .wf .fan a{margin:0 -9px;border-width:3px;box-shadow:4px 4px 0 var(--ink)}
   .wf .fan a:nth-child(1),.wf .fan a:nth-child(5){display:none}

@@ -58,7 +58,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="front/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="front/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="front/front.css?v=20261221a">
+<link rel="stylesheet" href="front/front.css?v=20261222a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,7 +80,7 @@
     "Real Betaflight 4.5.1 flight code compiled to WebAssembly",
     "73 lessons in 16 chapters",
     "16 race tracks for a five inch quad and a 65 mm whoop",
-    "A freestyle town and more than 60 named tricks",
+    "More than 30 freestyle maps and more than 60 named tricks",
     "Track and map builder",
     "Six mini games",
     "Works with a keyboard, a game controller or a radio transmitter",
@@ -216,14 +216,14 @@
 <section class="tr" id="trailer" aria-label="Trailer">
   <div class="w">
     <div class="tr-p frame fig">
-      <video data-trailer src="front/media/wf-trailer.mp4" poster="front/media/wf-trailer-poster6.jpg" playsinline preload="none" aria-label="WebFPV trailer"></video>
+      <video data-trailer src="front/media/wf-trailer.mp4" poster="front/media/wf-trailer-poster7.jpg" playsinline preload="none" aria-label="WebFPV trailer"></video>
       <button data-when="trailerIdle" type="button" class="play" data-act="trailer" aria-label="Watch the trailer, 47 seconds, with sound">
         <span class="play-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"></path></svg></span>
         <span class="play-t">Watch the trailer</span>
       </button>
     </div>
     <div class="tr-n">
-      <p class="tr-t">FPV means you fly from the drone's own camera. 73&nbsp;lessons take you from a first hover to a five lap championship. Then come 16 race tracks, a town to fly tricks in, a track builder and six mini games.</p>
+      <p class="tr-t">FPV means you fly from the drone's own camera. 73&nbsp;lessons take you from a first hover to a five lap championship. Then come 16 race tracks, more than 30 maps to fly tricks in, a track builder and six mini games.</p>
       <span class="lab">47 seconds. Plays with sound.</span>
     </div>
   </div>
@@ -269,7 +269,7 @@
 
       <article class="md wide" id="race">
         <div class="md-m">
-          <div class="frame fig ht full"><video src="front/media/wf-race3.mp4" poster="front/media/wf-race3-poster.jpg" muted loop playsinline preload="none" aria-label="A five inch quad dives through glowing race gates"></video></div>
+          <div class="frame fig ht full"><video src="front/media/wf-race3.mp4" poster="front/media/wf-race3-poster2.jpg" muted loop playsinline preload="none" aria-label="A five inch quad dives through glowing race gates"></video></div>
           <figure class="ins"><video src="front/media/wf-whoop.mp4" poster="front/media/wf-whoop-poster.jpg" muted loop playsinline preload="none" aria-label="A tiny whoop flies through a gate in a living room"></video><figcaption>The whoop races indoors.</figcaption></figure>
         </div>
         <div class="md-pl">
@@ -290,7 +290,7 @@
         </div>
         <div class="md-t">
           <h3><i>03</i>Freestyle</h3>
-          <p class="sub">A town, and more than 60 named tricks.</p>
+          <p class="sub">More than 30 maps, and more than 60 named tricks.</p>
           <p>As you fly, the game names each trick and grades it clean or sloppy.</p>
           <p>Turn on 3D mode and the motors spin both ways, so you can hover upside down.</p>
         </div>
@@ -320,6 +320,39 @@
         <a class="btn wh" href="https://webfpv.org/sim/?map=field" data-dest="sim"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"></path></svg>Play now, free</a>
         <a class="btn" href="https://store.steampowered.com/app/4944190/webFPV/?utm_source=landing&amp;utm_campaign=modes" target="_blank" rel="noopener" data-t="steamLabel">Wishlist on Steam</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!--
+  The maps. The game's biggest piece of art, and until 2026-12-22 the page
+  showed one of them, the town. A wall of nine of the freestyle worlds, in
+  the firmware band's furniture: paper, an ink border, a hard ink shadow and
+  the name on a white strip under the picture. The pictures are the
+  simulator's own map thumbnails (its assets/thumbs/), brought down to the
+  size the wall draws them at and lazy, so nothing here downloads before a
+  visitor scrolls to it. On a phone the wall is the first five. The count is
+  the simulator's registry: 34 freestyle worlds on 2026-12-22, not counting
+  Your map or the four mini games' own grounds, so "more than 30" holds.
+-->
+<section class="band pp on-light" id="maps" aria-labelledby="h-maps">
+  <div class="w">
+    <div class="pn-h">
+      <h2 class="bh" id="h-maps">More than 30 <em>maps.</em></h2>
+      <div>
+        <p>A colliery, a theme park, a stadium, a seaside, a city of towers and the houses of real pilots. Freestyle them or race through their gates.</p>
+      </div>
+    </div>
+    <div class="mp-g">
+      <figure class="mp-lead"><img src="front/media/wf-map-sqbando.jpg" alt="An old colliery from the air: roofless brick halls, two chimneys, winding towers and a forest round it" loading="lazy" width="960" height="540"><figcaption>Squadding Quads Bando</figcaption></figure>
+      <figure><img src="front/media/wf-map-yume.jpg" alt="A theme park: a castle, a big wheel and a drop tower over red roofs" loading="lazy" width="640" height="360"><figcaption>Yumeboshi Land</figcaption></figure>
+      <figure><img src="front/media/wf-map-concert.jpg" alt="A night concert: a lit stage and a crowd that fills the field" loading="lazy" width="640" height="360"><figcaption>Hanabi Sound</figcaption></figure>
+      <figure><img src="front/media/wf-map-hayate.jpg" alt="A racing circuit with a big wheel and red and yellow trees inside the track" loading="lazy" width="640" height="360"><figcaption>Hayate Circuit</figcaption></figure>
+      <figure><img src="front/media/wf-map-towers.jpg" alt="A rooftop plaza high in a tower city, with yellow trees and a fountain" loading="lazy" width="640" height="360"><figcaption>Kumoi Towers</figcaption></figure>
+      <figure><img src="front/media/wf-map-ekimae.jpg" alt="City streets round a station, the road marked out for drift cars" loading="lazy" width="640" height="360"><figcaption>Ekimae Drift</figcaption></figure>
+      <figure><img src="front/media/wf-map-kaza.jpg" alt="Hot air balloons over a misty grassland" loading="lazy" width="640" height="360"><figcaption>Kazahana Plain</figcaption></figure>
+      <figure><img src="front/media/wf-map-dome.jpg" alt="A stadium under a glass roof, a dirt arena with ramps and a crowd round it" loading="lazy" width="640" height="360"><figcaption>Bakuon Dome</figcaption></figure>
+      <figure><img src="front/media/wf-map-shiokaze.jpg" alt="Rock stacks in the sea in front of a row of seaside hotels" loading="lazy" width="640" height="360"><figcaption>Shiokaze Point</figcaption></figure>
     </div>
   </div>
 </section>
@@ -362,27 +395,39 @@
     <div class="pn-h">
       <h2 class="bh" id="h-pn">The patch notes <em>are a manga.</em></h2>
       <div>
-        <p>Each update is a new chapter, written by Mat, the pilot who built the game. Ten&nbsp;so&nbsp;far.</p>
+        <p>Each update is a new chapter, written by Mat, the pilot who built the game.</p>
         <a class="btn gh" href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener">Read the patch notes</a>
       </div>
     </div>
     <div class="fan">
-      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c07.jpg" alt="Art from chapter 7: a chase down a town street" loading="lazy"><span>Ch. 07</span></a>
-      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c08.jpg" alt="Art from chapter 8: fireworks over a festival stage" loading="lazy"><span>Ch. 08</span></a>
+      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c14.jpg" alt="Art from chapter 14: the title page in manga panels, Mini games and Builder, with quads flying over Sunnyfield" loading="lazy"><span>Ch. 14</span></a>
+      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c15.jpg" alt="Art from chapter 15: a snowy village square with a big Christmas tree under a late sun" loading="lazy"><span>Ch. 15</span></a>
       <a class="pg" href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-pn-cover.jpg" alt="The cover page of chapter 1 of the patch notes manga, Fly Decent: how a browser sim got built, in the words of the pilot who built it" loading="lazy"></a>
-      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c09.jpg" alt="Art from chapter 9: race gates glowing at night" loading="lazy"><span>Ch. 09</span></a>
-      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c10.jpg" alt="Art from chapter 10: whoops in a school corridor" loading="lazy"><span>Ch. 10</span></a>
+      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c16.jpg" alt="Art from chapter 16: a race gate glowing green in a ruined town, a black cat sitting by it" loading="lazy"><span>Ch. 16</span></a>
+      <a href="https://mathew-harvey.github.io/webFPVPatchNotes/" target="_blank" rel="noopener"><img src="front/media/wf-mag-c18.jpg" alt="Art from chapter 18: an old colliery from the air at dusk, its brick halls and two chimneys" loading="lazy"><span>Ch. 18</span></a>
     </div>
   </div>
 </section>
 
 <section class="sec snd" id="soundtrack" aria-labelledby="h-snd">
   <div class="w snd-in">
-    <h2 class="t" id="h-snd">The game has a <em>soundtrack</em></h2>
-    <div>
+    <div class="snd-h">
+      <h2 class="t" id="h-snd">The game has a <em>soundtrack</em></h2>
       <p class="deck">Twenty two tracks, from Tarmac Pulse to Neon Horizon. Stream them or download them free.</p>
       <a class="btn gh" href="soundtrack/">Listen and download</a>
     </div>
+    <!-- The back of the record: the first six tracks as type, so the band
+         has something to look at that costs no download. The names and
+         times are the soundtrack page's own. -->
+    <ol class="snd-l" aria-label="The first six of the twenty two tracks">
+      <li><i>01</i><b>Tarmac Pulse</b><span>3:03</span></li>
+      <li><i>02</i><b>Neon Horizon</b><span>5:59</span></li>
+      <li><i>03</i><b>Pace Shift Skyline</b><span>5:10</span></li>
+      <li><i>04</i><b>Fractal Current</b><span>4:43</span></li>
+      <li><i>05</i><b>Subway Rattle</b><span>4:15</span></li>
+      <li><i>06</i><b>Shroom Spiral</b><span>3:34</span></li>
+      <li class="more">And sixteen more</li>
+    </ol>
   </div>
 </section>
 
