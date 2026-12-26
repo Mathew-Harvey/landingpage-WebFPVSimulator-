@@ -5,7 +5,8 @@
  *   data-t="key"       text that changes when WebFPV launches on Steam (see TEXT)
  *   data-cd="dd|hh|mm" the countdown digits
  *   data-when="..."    a block shown in one state only (before, after, playing, pausedNow, trailerIdle)
- *   data-act="..."     a button: motion (pause and play the loops), trailer, req (system requirements)
+ *   data-act="..."     a button: motion (pause and play the loops), trailer, req (system requirements),
+ *                      film (a new game's card: its loop becomes its one minute film, with sound)
  *   data-trailer       the trailer, which loads nothing until asked and then plays with sound
  *   data-pair          Play now and the Steam button, side by side or stacked: while one is in
  *                      the window the bar's own two are drawn as outlines (see pairs)
@@ -81,6 +82,7 @@
     show('playing', !state.paused);
     show('pausedNow', state.paused);
     loops.forEach(function (v) {
+      if (v.__film) return;
       if (!state.paused && v.__seen) {
         v.muted = true;
         if (v.paused) {
@@ -143,6 +145,7 @@
       try { window.localStorage.setItem('webfpv.front.motion', state.paused ? 'off' : 'on'); } catch (err) { /* see above */ }
       motion();
     } else if (act === 'trailer' && trailer) {
+      loops.forEach(function (o) { if (o.__film && !o.paused) o.pause(); });
       trailer.muted = false;
       trailer.controls = true;
       var p = trailer.play();
@@ -150,6 +153,28 @@
       state.trailerOn = true;
       show('trailerIdle', false);
       trailer.focus();
+    } else if (act === 'film') {
+      /* A new game's card. Its loop is swapped for its launch film, which
+       * loads nothing until this press: sound on, the browser's controls,
+       * no loop. From then on the loops' observer leaves it alone, and any
+       * other film already playing is paused so two never talk at once. */
+      var box2 = b.closest('.ng-f');
+      var v = box2 ? box2.querySelector('video') : null;
+      var src = b.getAttribute('data-film');
+      if (!v || !src) return;
+      loops.forEach(function (o) { if (o.__film && o !== v && !o.paused) o.pause(); });
+      if (trailer && !trailer.paused) trailer.pause();
+      v.__film = true;
+      v.loop = false;
+      v.src = src;
+      v.muted = false;
+      v.controls = true;
+      v.removeAttribute('aria-hidden');
+      v.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^Watch the /, '').replace(/,.*$/, ''));
+      var pf = v.play();
+      if (pf && pf.catch) pf.catch(function () {});
+      b.hidden = true;
+      v.focus();
     } else if (act === 'req') {
       var box = b.closest('.rq');
       var open = box ? box.classList.toggle('open') : false;

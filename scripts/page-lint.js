@@ -833,7 +833,8 @@ for (const [name, src] of [['index.html', front], ['film.html', index], ['wiki/i
 
   /* The scripts. Two plain and two modules, the cards ship hidden, and the
    * two modules import src/config.js at one address, because one module
-   * under two addresses runs twice. */
+   * under two addresses runs twice. src/front-links.js may carry a ?v=, and
+   * does from the deploy that first changed it (2026-12-26). */
   {
     const modules = [...front.matchAll(/<script[^>]*type="module"[^>]*>/g)].map((m) => attr(m[0], 'src'));
     const all = (front.match(/<script[^>]*>/g) || []).length;
@@ -842,7 +843,7 @@ for (const [name, src] of [['index.html', front], ['film.html', index], ['wiki/i
     const configAt = (src) => (/from '\.\/(config\.js[^']*)'/.exec(src) || [])[1];
     const stamped = /href="front\/front\.css\?v=\w+"/.test(front) && /src="front\/front\.js\?v=\w+"/.test(front);
     const why = [];
-    if (modules.length !== 2 || modules[0] !== filmBoot || modules[1] !== 'src/front-links.js') {
+    if (modules.length !== 2 || modules[0] !== filmBoot || !/^src\/front-links\.js(?:\?v=\w+)?$/.test(modules[1])) {
       why.push(`modules are ${modules.join(', ')}, and the film loads ${filmBoot}`);
     }
     if (all - jsonLd - modules.length !== 2) {

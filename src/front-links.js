@@ -42,7 +42,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { bindPatreonLinks, bindTipLinks, destinations } from './config.js?v=20261021b';
+import { bindPatreonLinks, bindTipLinks, destinations } from './config.js?v=20261226a';
 import { captureAttribution, appendAttribution } from './attribution.js';
 
 /* First, so the links below carry what this visit arrived with. */

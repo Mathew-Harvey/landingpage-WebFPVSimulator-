@@ -17,9 +17,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { trackPartner, trackSupportClick, trackOfferClick, trackSteamClick } from './stats.js?v=20261128a';
+import { trackPartner, trackSupportClick, trackOfferClick, trackSteamClick } from './stats.js?v=20261226a';
 import { loadSupporters } from './supporters.js';
-import { PATREON_NOTE } from './config.js?v=20261021b';
+import { PATREON_NOTE } from './config.js?v=20261226a';
 
 /*
  * Load and render supporters from supporters.json.

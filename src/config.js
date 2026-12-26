@@ -187,6 +187,10 @@ export function destinations() {
      */
     { id: 'whoop', href: `${sim}/?map=custom&craft=whoop65` },
     { id: 'builder', href: `${sim}/src/trackbuilder/index.html` },
+    /* The World, in early access since 2026-12-26: the globe, where a
+     * visitor picks a town or searches an address and flies it. Its own page
+     * beside the simulator's, so a local page opens the local globe. */
+    { id: 'world', href: `${sim}/world.html` },
     /*
      * The map the freestyle chapter builds and flies, the board's own two
      * links for a published map (its public/app.js mapFlyHref and

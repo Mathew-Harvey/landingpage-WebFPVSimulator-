@@ -714,7 +714,7 @@ function camMoved(a, b) {
 
 /* What every [data-dest] link should point at, from src/config.js's own
  * table, evaluated in the page so the check and the page read one list. */
-const DESTS = `import('/src/config.js?v=20261021b').then((m) => JSON.stringify(m.destinations()))`;
+const DESTS = `import('/src/config.js?v=20261226a').then((m) => JSON.stringify(m.destinations()))`;
 
 /* ------------------------------------------------------------------ */
 /* film.html at a desktop size, as production                           */

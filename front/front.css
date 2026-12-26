@@ -323,6 +323,55 @@ body{margin:0}
 .wf .mg-lead>.pan-c>.say{left:auto;right:14px;bottom:auto;top:14px;max-width:11.2em}
 .wf .mg-g video{transform:scale(1.045);transform-origin:0 0}
 
+/* The four new mini games, 2026-12-26: two by two on ink, each a framed loop
+   with its film behind a disc, then its name, a line, a paragraph and which
+   track is free. The disc sits in the corner, small, so the loop is what is
+   seen; the whole picture is its button. Yellow type is the Steam fact. */
+.wf .ngs{scroll-margin-top:60px}
+.wf .ng-k{color:var(--pink);margin-bottom:14px}
+.wf .ng-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 52px;margin-top:52px}
+.wf .ng{display:flex;flex-direction:column;gap:22px;min-width:0}
+.wf .ng-f{aspect-ratio:16/9;overflow:hidden}
+.wf .ng-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a2330}
+.wf .ng-g .ng:nth-child(4n+1) .ng-f{transform:rotate(-.6deg)}
+.wf .ng-g .ng:nth-child(4n+4) .ng-f{transform:rotate(.5deg)}
+.wf .ng-p{flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:10px;padding:16px;background:linear-gradient(315deg,rgba(17,19,24,.55) 0,rgba(17,19,24,0) 34%)}
+.wf .ng-p .play-d{width:66px;height:66px;border-width:3px}
+.wf .ng-p .play-d svg{width:26px;height:26px;margin-left:5px}
+.wf .ng-p .play-t{font-size:18px;padding:7px 11px 5px;order:-1;margin-bottom:12px}
+.wf .ng-t{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.wf .ng h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,4cqw,58px);line-height:.92;color:var(--pink);display:flex;align-items:center;gap:14px;letter-spacing:.004em}
+.wf .ng h3 i{font-style:normal;font-size:18px;line-height:1;border:3px solid var(--pink);padding:6px 8px 3px;letter-spacing:.06em}
+.wf .ng .sub{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:25px;line-height:1.14;color:var(--white);text-wrap:balance}
+.wf .ng-t p{font-size:18.5px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.wf .ng-t p.ng-s{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.3;letter-spacing:.02em;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;align-self:stretch}
+.wf .ng-s em{color:var(--yel)}
+.wf .ng-x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin-top:76px;padding-top:30px;border-top:1px solid var(--line)}
+.wf .ng-x li{display:flex;flex-direction:column;gap:6px}
+.wf .ng-x b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;color:var(--white)}
+.wf .ng-x span{font-size:17.5px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+.wf .ngs .cta{margin-top:56px}
+
+/* The World, early access: paper, three steps in frames, then the words
+   beside four places it has drawn, then the credits the map data asks for. */
+.wf .wd-ea{color:var(--ink);opacity:.72}
+.wf .wd-s{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:44px 0 0;padding:0;counter-reset:none}
+.wf .wd-s figure,.wf .wd-p figure{margin:0;border:4px solid var(--ink);background:var(--white);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;min-width:0}
+.wf .wd-s li:nth-child(2) figure{transform:translateY(18px)}
+.wf .wd-s img,.wf .wd-p img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#c9cdbf}
+.wf .wd-s figcaption{display:flex;align-items:center;gap:12px;font-family:'Anton',Impact,sans-serif;font-size:23px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);padding:10px 14px 8px;border-top:4px solid var(--ink)}
+.wf .wd-s figcaption i{font-style:normal;display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--white);font-size:19px;padding-top:2px}
+.wf .wd-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 56px;align-items:start;margin-top:84px}
+.wf .wd-n{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.wf .wd-n h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(32px,3.3cqw,48px);line-height:.98;letter-spacing:.004em}
+.wf .wd-n h3 em{white-space:nowrap;padding:0 .08em;margin:0 -.08em;background:linear-gradient(0deg,transparent 7%,var(--pink) 7%,var(--pink) 42%,transparent 42%)}
+.wf .wd-n p{font-size:19px;line-height:1.5;text-wrap:pretty}
+.wf .wd-n .btn{margin-top:8px}
+.wf .wd-p{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px;margin:0;padding:0}
+.wf .wd-p figure{box-shadow:6px 6px 0 var(--ink)}
+.wf .wd-p figcaption{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18.5px;line-height:1.2;padding:7px 11px 5px;border-top:4px solid var(--ink);color:var(--ink)}
+.wf .wd-c{margin-top:56px;font-size:12.5px;line-height:1.45;color:rgba(17,19,24,.66);max-width:72em}
+
 /* Editions. The two cards wear the two fills because they are the two
    editions: white is the browser's and yellow is Steam's, and each card's
    button is its own colour. */
@@ -497,6 +546,10 @@ body{margin:0}
   .wf .tr{padding-top:22px;scroll-margin-top:140px}
 }
 @container (max-width:1040px){
+  .wf .ng-g{gap:52px 30px}
+  .wf .ng-x{grid-template-columns:minmax(0,1fr);gap:18px}
+  .wf .wd-g{grid-template-columns:minmax(0,1fr);margin-top:60px}
+  .wf .wd-s{gap:18px}
   .wf .ts-in{grid-template-columns:auto 1fr auto}
   .wf .ts-mid{justify-self:center}
   .wf .ts-l{white-space:nowrap}
@@ -572,6 +625,35 @@ body{margin:0}
    same order: a headline, a picture, a line, a paragraph. Nothing tilts but
    the fan of covers, nothing overlaps, and the insets stay home. */
 @container (max-width:700px){
+  .wf .ng-g{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:28px}
+  .wf .ng{gap:16px}
+  .wf .ng-g .ng .ng-f{transform:none}
+  .wf .ng-f.frame{border-width:3px;box-shadow:6px 6px 0 var(--pink)}
+  .wf .ng-p{padding:10px}
+  .wf .ng-p .play-d{width:52px;height:52px}
+  .wf .ng-p .play-d svg{width:20px;height:20px;margin-left:4px}
+  .wf .ng-p .play-t{font-size:15px;margin-bottom:8px}
+  .wf .ng-t{gap:8px}
+  .wf .ng h3{font-size:38px;gap:10px}
+  .wf .ng h3 i{font-size:15px;padding:5px 6px 2px;border-width:2px}
+  .wf .ng .sub{font-size:21px}
+  .wf .ng-t p{font-size:17px}
+  .wf .ng-t p.ng-s{font-size:16.5px;padding-top:9px}
+  .wf .ng-x{margin-top:44px;padding-top:22px}
+  .wf .ng-x b{font-size:22px}
+  .wf .ng-x span{font-size:16.5px}
+  .wf .ngs .cta{margin-top:36px}
+  .wf .wd-s{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+  .wf .wd-s li:nth-child(2) figure{transform:none}
+  .wf .wd-s figure,.wf .wd-p figure{border-width:3px;box-shadow:4px 4px 0 var(--ink)}
+  .wf .wd-s figcaption{font-size:19px;padding:8px 10px 6px;border-top-width:3px}
+  .wf .wd-s figcaption i{width:28px;height:28px;font-size:16px}
+  .wf .wd-g{gap:26px;margin-top:40px}
+  .wf .wd-n p{font-size:17px}
+  .wf .wd-n .btn{width:100%}
+  .wf .wd-p{gap:14px 12px}
+  .wf .wd-p figcaption{font-size:16px;padding:6px 8px 4px;border-top-width:3px}
+  .wf .wd-c{margin-top:32px;font-size:12px}
   .wf .why-g .tz{grid-template-columns:minmax(0,1fr);padding:18px 0 22px}
   .wf .why-g .tz .tzp{grid-column:1;grid-row:auto;order:2;transform:none;margin:6px 0 8px}
   .wf .why-g .tz b{order:1}
@@ -589,6 +671,9 @@ body{margin:0}
   .wf .bar .btn .ph{display:inline}
   .wf .bar-st .si{display:none}
   .wf .hero{order:-1;--art:330px}
+  /* The surf frame's rider is low in it; on a phone's short band the
+     wordmark would sit on him, so the picture is taken closer from its foot. */
+  .wf .hero-v{transform-origin:60% 100%;transform:scale(1.45);animation:none}
   .wf .hero-in{padding-top:calc(var(--art) - 70px);padding-bottom:18px;gap:22px}
   .wf .hero-t{gap:10px}
   .wf .hero-logo{width:min(250px,68%);margin:0 0 2px -6px;filter:drop-shadow(4px 4px 0 rgba(17,19,24,.6))}
